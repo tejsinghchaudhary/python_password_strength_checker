@@ -109,7 +109,7 @@ result_label = tk.Label(
     text = "",
     font = ("Arial", 12, "bold"),
     bg = "#f00909",
-    fb = "white"
+    fg = "white"
 )
 
 result_label.pack(pady=10)
