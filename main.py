@@ -1,4 +1,5 @@
 import tkinter as tk
+from password_strength_checker import password_strength_checker
 
 #create the main application window
 root = tk.Tk()
@@ -76,6 +77,42 @@ show_button = tk.Button(
 )
 
 show_button.pack(pady=5)
+
+
+#function to check password strength
+
+def check_password():
+
+    password = password_entry.get()
+
+    result = password_strength_checker(password)
+
+    result_label.config(text = result)
+
+
+#create the check password button
+
+check_button= tk.Button(
+    root,
+    text = "Check Password",
+    command = check_password,
+    font = ("Arial",12,"bold")
+)
+
+check_button.pack(pady=10)
+
+
+#create a label to display password strength
+
+result_label = tk.Label(
+    root,
+    text = "",
+    font = ("Arial", 12, "bold"),
+    bg = "#f00909",
+    fb = "white"
+)
+
+result_label.pack(pady=10)
 
 #run the application
 root.mainloop()
