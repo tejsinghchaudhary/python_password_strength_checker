@@ -6,10 +6,13 @@ def password_strength_checker(password):
 
 #check if there is digit in the password, has #uppercase, has lowercase, has special character, and #length of password is greater than 15
 
-    if len(password) < 64 and len(password) > 15:
+    if len(password) < 15:
         return "Weak password: Password must be at least 15 characters long."
 
-    if not any(char.isdigit() for char in password):
+    if len(password) > 64:
+        return "Weak password: Password must not exceed 64 characters."
+
+    if not any(char.isdigit() and not char.isspace() for char in password):
         return "Weak password: Password must contain at least one digit."
 
     if not any (char.isupper() for char in password):
