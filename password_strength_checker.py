@@ -21,7 +21,7 @@ def password_strength_checker(password):
     if not any (char.islower() for char in password):
         return "Weak password: Password must contain at least one lowercase letter."
 
-    if not re.search(r"[!@#$%^&*(),.?\":{}|<>]+-/[]", password):
+    if not re.search(r'[!@#$%^&*(),.?":{}|<>+\-/\[\]]', password):
         return "Medium password: Password must contain at least one special character."
     
     return "Strong password: Password meets all criteria."
