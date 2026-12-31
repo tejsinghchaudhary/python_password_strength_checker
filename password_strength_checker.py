@@ -1,0 +1,43 @@
+import re
+
+def password_strength_checker(password):
+
+
+#check if there is digit in the password, has #uppercase, has lowercase, has special character, and #length of password is greater than 8
+
+    if len(password) < 8:
+        return "Weak password: Password must be at least 8 characters long."
+
+    if not any(char.isdigit() for char in password):
+        return "Weak password: Password must contain at least one digit."
+
+    if not any (char.isupper() for char in password):
+        return "Weak password: Password must contain at least one uppercase letter."
+
+    if not any (char.islower() for char in password):
+        return "Weak password: Password must contain at least one lowercase letter."
+
+    if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
+        return "Weak password: Password must contain at least one special character."
+    
+    return "Strong password: Password meets all criteria."
+
+
+def main():
+
+   print("Welcome to the Password Strength Checker!")
+
+   while True:
+        password = input("Enter a password to check its strength (or type 'exit' to quit): ")
+    
+        if password.lower() == 'exit':
+                print("Exiting the Password Strength Checker. Goodbye!")
+                break
+    
+        result = password_strength_checker(password)
+        
+        print(result)
+
+
+if __name__ == "__main__":
+    main()       
