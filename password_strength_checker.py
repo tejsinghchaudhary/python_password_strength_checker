@@ -1,4 +1,5 @@
 import re
+from getpass import getpass
 
 def password_strength_checker(password):
 
@@ -17,8 +18,8 @@ def password_strength_checker(password):
     if not any (char.islower() for char in password):
         return "Weak password: Password must contain at least one lowercase letter."
 
-    if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
-        return "Weak password: Password must contain at least one special character."
+    if not re.search(r"[!@#$%^&*(),.?\":{}|<>]+-/[]", password):
+        return "Medium password: Password must contain at least one special character."
     
     return "Strong password: Password meets all criteria."
     
@@ -29,7 +30,7 @@ def main():
    print("Welcome to the Password Strength Checker!")
 
    while True:
-        password = input("Enter a password to check its strength (or type 'exit' to quit): ")
+        password = getpass("Enter a password to check its strength (or type 'exit' to quit): ")
     
         if password.lower() == 'exit':
                 print("Exiting the Password Strength Checker. Goodbye!")
