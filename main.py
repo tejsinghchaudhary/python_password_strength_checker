@@ -19,7 +19,7 @@ root.configure(bg="#f00909")
 heading = tk.Label(
 
     root,
-    text = "Password Stregnth Checker",
+    text = "Password Strength Checker",
     font = ("Arial",50,"bold"),
     bg = "#f00909",
     fg = "white"
@@ -64,7 +64,7 @@ def toggle_password():
 
     else:
         password_entry.config(show = "*")
-        show_button.config(text = "show password")
+        show_button.config(text = "Show Password")
 
 
 
